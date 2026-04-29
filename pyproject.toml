@@ -1,0 +1,74 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qlro"
+version = "0.10.1"
+description = "Describe your quantum workload. We recommend where to run it."
+requires-python = ">=3.11"
+license = {text = "Apache-2.0"}
+readme = "README.md"
+authors = [
+    {name = "Yeonwoo Oh", email = "official@stockfolio.ai"},
+]
+maintainers = [
+    {name = "Yeonwoo Oh", email = "official@stockfolio.ai"},
+]
+keywords = ["quantum", "benchmarking", "recommendation", "qiskit", "metriq", "wcpp"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Physics",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+dependencies = [
+    "pydantic>=2.5.0",
+    "qiskit>=1.0.0",
+    "qiskit-aer>=0.13.0",
+    # PDF audit-trail report renderer is now a core product surface
+    # (decision-record PDF, bilingual rendering, procurement bundle ZIP)
+    # so fpdf2 is promoted from the [reporting] extra to a base dep.
+    "fpdf2>=2.8.0",
+]
+
+[project.optional-dependencies]
+server = [
+    "fastapi>=0.104.0",
+    "uvicorn>=0.24.0",
+    "sqlalchemy>=2.0.0",
+]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-asyncio>=0.23.0",
+    "httpx>=0.25.0",
+]
+braket = [
+    "amazon-braket-sdk>=1.80.0",
+]
+# qiskit extra kept empty — base install already requires qiskit>=1.0.
+qiskit = []
+# Kept for backwards compatibility with `pip install qlro[reporting]`;
+# fpdf2 is now in base deps (see above) so this extra is a no-op marker.
+reporting = []
+
+[project.scripts]
+qlro = "qlro.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/linsletoh/qlro"
+Documentation = "https://github.com/linsletoh/qlro/blob/main/WCPP_SPEC.md"
+Paper = "https://doi.org/10.5281/zenodo.19785800"
+Simulator = "https://qlro-three.vercel.app/simulator"
+Issues = "https://github.com/linsletoh/qlro/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+qlro = ["data/*.json", "reporting/fonts/*.ttf"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
